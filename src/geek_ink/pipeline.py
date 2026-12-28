@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from geek_ink.catalog import Catalog, default_catalog_dir
+from geek_ink.catalog import Catalog, CatalogError, default_catalog_dir
 from geek_ink.domain import (
     GenerationRequest,
     OutputMode,
@@ -170,6 +170,10 @@ def plan_daily_briefs(
     """Deterministically select balanced daily briefs maximizing universe and artist diversity."""
     if count <= 0:
         return []
+    if not catalog.artists:
+        raise CatalogError(
+            "Cannot plan daily briefs: catalog/artists.json contains no artist profiles."
+        )
 
     rng = random.Random(run_date.isoformat())
     recent_pairs: set[tuple[str, str]] = set()

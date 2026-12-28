@@ -6,10 +6,13 @@ import json
 from datetime import date
 from pathlib import Path
 
-from geek_ink.catalog import load_catalog
+import pytest
+
+from geek_ink.catalog import CatalogError, load_catalog
 from geek_ink.domain import GenerationRequest, GenerationResult
 from geek_ink.pipeline import plan_daily_briefs, run_daily_batch
 from geek_ink.providers import ProviderRequestError, StubImageProvider
+from tests.fixture_catalog import load_fixture_catalog
 
 
 class _CountingProvider:
@@ -39,7 +42,7 @@ class _CountingProvider:
 
 
 def test_plan_daily_briefs_maximizes_universe_and_artist_diversity() -> None:
-    catalog = load_catalog()
+    catalog = load_fixture_catalog()
     run_date = date(2026, 12, 28)
     first = plan_daily_briefs(run_date, count=4, catalog=catalog)
     second = plan_daily_briefs(run_date, count=4, catalog=catalog)
@@ -49,8 +52,13 @@ def test_plan_daily_briefs_maximizes_universe_and_artist_diversity() -> None:
     assert len({b.artist.id for b in first}) == 4
 
 
+def test_plan_daily_briefs_rejects_empty_artist_catalog() -> None:
+    with pytest.raises(CatalogError, match="no artist profiles"):
+        plan_daily_briefs(date(2026, 12, 28), count=2, catalog=load_catalog())
+
+
 def test_run_daily_batch_is_idempotent_and_force_regenerates(tmp_path: Path) -> None:
-    catalog = load_catalog()
+    catalog = load_fixture_catalog()
     run_date = date(2026, 12, 28)
     runs_dir = tmp_path / "runs"
 
@@ -104,7 +112,7 @@ def test_run_daily_batch_is_idempotent_and_force_regenerates(tmp_path: Path) -> 
 
 
 def test_run_daily_batch_isolates_item_failure(tmp_path: Path) -> None:
-    catalog = load_catalog()
+    catalog = load_fixture_catalog()
     provider = _CountingProvider(fail_on_call=2)
     manifest = run_daily_batch(
         run_date=date(2026, 12, 29),

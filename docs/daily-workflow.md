@@ -64,11 +64,11 @@ uv run geek-ink pinterest fetch \
 Place up to two reference photos per artist profile under `references/artists/<artist_id>/`. Use IDs from `uv run geek-ink catalog list --artists`.
 
 ```bash
-mkdir -p references/artists/michela_bottin
-cp /path/to/style_sample.png references/artists/michela_bottin/
+mkdir -p references/artists/<artist_id>
+cp /path/to/style_sample.png references/artists/<artist_id>/
 ```
 
-When `plan_daily_briefs` pairs a character with `michela_bottin`, it attaches local images from that folder as `STYLE_REFERENCE` inputs automatically. If the folder is empty, it falls back to a labeled `style_dna_placeholder` so offline runs still succeed.
+When `plan_daily_briefs` pairs a character with `<artist_id>`, it attaches local images from that folder as `STYLE_REFERENCE` inputs automatically. If the folder is empty, it falls back to a labeled `style_dna_placeholder` so offline runs still succeed.
 
 When you place downloaded pins under `references/pinterest/<character_id>/`, `plan_daily_briefs` attaches them as `SUBJECT_REFERENCE` inputs automatically. Otherwise it uses `catalog/sample_pinterest_refs.json` or a labeled placeholder.
 

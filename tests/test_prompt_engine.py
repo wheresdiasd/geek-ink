@@ -2,18 +2,18 @@
 
 from __future__ import annotations
 
-from geek_ink.catalog import load_catalog
 from geek_ink.domain import OutputMode, ReferenceImage, TattooBrief
 from geek_ink.prompt_engine import compile_prompt, lint_prompt
+from tests.fixture_catalog import load_fixture_catalog
 
 
 def _make_brief(output_mode: OutputMode = "flash_sheet") -> TattooBrief:
-    catalog = load_catalog()
+    catalog = load_fixture_catalog()
     universe = catalog.get_universe("anime_manga")
     character = catalog.get_character("guts")
-    artist = catalog.get_artist("michela_bottin")
+    artist = catalog.get_artist("fixture_fine_manga")
     return TattooBrief(
-        brief_id="2026-12-28-guts-michela_bottin",
+        brief_id="2026-12-28-guts-fixture_fine_manga",
         date="2026-12-28",
         character=character,
         universe=universe,

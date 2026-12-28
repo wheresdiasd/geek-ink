@@ -16,19 +16,14 @@ def test_load_real_catalog_has_expected_counts_and_unique_ids() -> None:
     catalog = load_catalog()
     assert len(catalog.universes) == 8
     assert len(catalog.all_characters()) == 28
-    assert len(catalog.artists) == 50
+    assert len(catalog.artists) == 0
 
     universe_ids = [u.id for u in catalog.universes]
     assert len(universe_ids) == len(set(universe_ids))
 
     character_ids = [c.id for c in catalog.all_characters()]
     assert len(character_ids) == len(set(character_ids))
-
-    artist_ids = [a.id for a in catalog.artists]
-    assert len(artist_ids) == len(set(artist_ids))
-
-    artist_handles = [a.handle.lower() for a in catalog.artists]
-    assert len(artist_handles) == len(set(artist_handles))
+    assert catalog.artists == ()
 
 
 def test_real_catalog_entries_have_populated_fields() -> None:
@@ -65,7 +60,6 @@ def test_catalog_lookups_return_items_and_raise_on_unknown_id() -> None:
     catalog = load_catalog()
     assert catalog.get_universe("marvel").name == "Marvel"
     assert catalog.get_character("guts").universe_id == "anime_manga"
-    assert catalog.get_artist("p_nut").handle == "@ink.by.pnut"
 
     with pytest.raises(CatalogError):
         catalog.get_universe("missing_universe")

@@ -95,8 +95,6 @@ def _validate_catalog(
 
     if not universes:
         raise CatalogError("Catalog must define at least one universe")
-    if not artists:
-        raise CatalogError("Catalog must define at least one artist profile")
 
     return Catalog(universes=tuple(universes), artists=tuple(artists))
 

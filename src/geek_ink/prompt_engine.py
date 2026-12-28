@@ -3,12 +3,17 @@
 from __future__ import annotations
 
 from geek_ink.domain import (
+    ArtistSelection,
+    CharacterMatch,
     CompiledPrompt,
     OutputMode,
     Placement,
     PromptLintIssue,
     ReferenceImage,
+    SelectedArtistWork,
+    SelectedCharacterImage,
     TattooBrief,
+    TattooIdea,
 )
 
 PLACEMENT_GUIDANCE: dict[Placement, tuple[str, str]] = {
@@ -360,3 +365,252 @@ def lint_prompt(compiled: CompiledPrompt, brief: TattooBrief) -> list[PromptLint
             )
 
     return issues
+
+
+def _build_execution_reference_lines(
+    selected_character_images: list[SelectedCharacterImage],
+    selected_artist_works: list[SelectedArtistWork],
+) -> tuple[list[str], list[str], list[str]]:
+    subject_tags: list[str] = []
+    style_tags: list[str] = []
+    lines: list[str] = []
+    index = 1
+
+    if selected_character_images:
+        for item in selected_character_images:
+            cand = item.candidate
+            tag = f"[IMAGE {index}: SUBJECT_REFERENCE]"
+            subject_tags.append(tag)
+            details = [
+                f"id={cand.image_id}",
+                f"source={cand.source}",
+                f"pose={cand.pose_tag or 'unspecified'}",
+                f"angle={cand.angle_tag or 'unspecified'}",
+                f"expression={cand.expression_tag or 'unspecified'}",
+                f"composition={cand.composition_type}",
+            ]
+            if cand.caption:
+                details.append(f"caption={cand.caption}")
+            lines.append(
+                f"{tag} ({'; '.join(details)}) informs character identity, anatomy, "
+                "silhouette, costume motifs, and iconic props. Synthesize a fresh dynamic "
+                "pose, angle, and expression exploring the character's vector space rather "
+                "than copying a single static frame."
+            )
+            index += 1
+    else:
+        tag = f"[IMAGE {index}: SUBJECT_REFERENCE]"
+        subject_tags.append(tag)
+        lines.append(
+            f"{tag} (text-guided character spec) informs character identity, silhouette, "
+            "costume motifs, and iconic props. Synthesize a fresh dynamic pose, angle, and "
+            "expression exploring the character's vector space rather than copying a static frame."
+        )
+        index += 1
+
+    if selected_artist_works:
+        for work_item in selected_artist_works:
+            work = work_item.work
+            tag = f"[IMAGE {index}: STYLE_REFERENCE]"
+            style_tags.append(tag)
+            techniques = ", ".join(work.tattoo_technique_tags) or "tattoo linework"
+            paired = ", ".join(work_item.paired_character_image_ids) or "none"
+            lines.append(
+                f"{tag} (title={work.title}; composition={work.composition_type}; "
+                f"palette={work.palette_mode}; techniques={techniques}; "
+                f"paired_character_ids={paired}) transfers ONLY tattooing technique, "
+                "line weight, needle shading, halftone grit, contrast, and layout adaptability. "
+                "NEVER copy the subject matter, pose, watermark, signature, or arm photo "
+                "from this style reference."
+            )
+            index += 1
+    else:
+        tag = f"[IMAGE {index}: STYLE_REFERENCE]"
+        style_tags.append(tag)
+        lines.append(
+            f"{tag} (style DNA spec) transfers ONLY tattooing technique, line weight, "
+            "needle shading, halftone grit, contrast, and layout adaptability. "
+            "NEVER copy any subject matter, pose, watermark, signature, or arm photo."
+        )
+
+    return subject_tags, style_tags, lines
+
+
+def _format_tag_list(tags: list[str]) -> str:
+    if len(tags) <= 1:
+        return "".join(tags)
+    if len(tags) == 2:
+        return f"{tags[0]} and {tags[1]}"
+    return f"{', '.join(tags[:-1])}, and {tags[-1]}"
+
+
+def compile_execution_prompt(
+    idea: TattooIdea,
+    character_match: CharacterMatch,
+    artist_selection: ArtistSelection,
+    selected_character_images: list[SelectedCharacterImage],
+    selected_artist_works: list[SelectedArtistWork],
+) -> CompiledPrompt:
+    """Compile a 5+3 multi-reference execution prompt with strict role separation."""
+    character = character_match.character
+    universe = character_match.universe
+    artist = artist_selection.selected.artist
+    dna = artist.style_dna
+
+    placement_label, placement_flow = PLACEMENT_GUIDANCE[idea.placement]
+    mode_label, mode_directive = MODE_POSITIVE_DIRECTIVES[idea.output_mode]
+    subject_tags, style_tags, ref_lines = _build_execution_reference_lines(
+        selected_character_images,
+        selected_artist_works,
+    )
+
+    subject_tag_text = _format_tag_list(subject_tags)
+    style_tag_text = _format_tag_list(style_tags)
+
+    motifs = "; ".join(character.visual_motifs)
+    props = "; ".join(character.iconic_props)
+    colors = ", ".join(character.color_cues)
+
+    idea_block = f"User creative brief: {idea.prompt.strip()}"
+
+    role_separation = (
+        f"Strict reference role separation: use {subject_tag_text} solely for character identity, "
+        "costume motifs, proportions, and iconic props, synthesizing a fresh dynamic pose, angle, "
+        "and expression that explores the vector space instead of copying any single static frame. "
+        f"Use {style_tag_text} to transfer ONLY tattooing technique, line weight, needle shading, "
+        "halftone grit, contrast, and layout adaptability. NEVER copy the subject matter, pose, "
+        "watermark, signature, or arm photo from style references."
+    )
+
+    subject_block = (
+        f"Subject: original tattoo design of {character.name} from {universe.name}. "
+        f"Visual motifs: {motifs}. Iconic props: {props}. Character color cues: {colors}."
+    )
+
+    style_block = (
+        f"Style DNA inspired by {artist.name} ({artist.handle}, {dna.substyle}): "
+        f"linework uses {dna.linework}. "
+        f"Shading uses {dna.shading}. "
+        f"Color palette uses {dna.color_palette}. "
+        f"Composition uses {dna.composition}. "
+        f"Negative space uses {dna.negative_space}. "
+        f"Contrast uses {dna.contrast_notes}. "
+        f"Skin flow uses {dna.skin_flow_notes}."
+    )
+
+    tattooability = (
+        "Tattooability physics: silhouette readable from 2 meters, deliberate negative-space "
+        "breathing room to prevent ink spread, clear line-weight hierarchy separating outer "
+        "contours from interior detail, and durable value contrast engineered for long-term "
+        "healed ink longevity."
+    )
+
+    placement_block = (
+        f"Placement and anatomy ({idea.placement}, {placement_label}): {placement_flow}"
+    )
+
+    mode_block = f"Output mode ({idea.output_mode}, {mode_label}): {mode_directive}"
+
+    universal_prompt = "\n\n".join(
+        [
+            idea_block,
+            "\n".join(ref_lines),
+            role_separation,
+            subject_block,
+            style_block,
+            tattooability,
+            placement_block,
+            mode_block,
+        ]
+    )
+
+    gemini_instruction = (
+        "Use the attached labeled subject and style reference images strictly according to "
+        "their assigned roles.\n\n"
+        f"{universal_prompt}\n\n"
+        "Render one cohesive, original, tattoo-ready image honoring every role separation "
+        "and pose-synthesis constraint."
+    )
+
+    flux_instruction = (
+        f"Create an original {mode_label} tattoo design for the {placement_label} "
+        f"({idea.placement}) inspired by the brief: {idea.prompt.strip()}. "
+        f"Subject is {character.name} ({universe.name}) with motifs ({motifs}), "
+        f"props ({props}), and color cues ({colors}), informed solely by {subject_tag_text} "
+        "with a fresh dynamic pose, angle, and expression exploring the vector space rather "
+        "than copying any single static frame. Transfer ONLY tattooing technique, line weight "
+        f"({dna.linework}), needle shading ({dna.shading}), halftone grit, contrast "
+        f"({dna.contrast_notes}), palette discipline ({dna.color_palette}), and layout "
+        f"adaptability from {style_tag_text}. Never copy the subject matter, pose, watermark, "
+        f"signature, or arm photo from {style_tag_text}. Maintain 2-meter silhouette readability, "
+        f"negative-space breathing room ({dna.negative_space}), and {dna.skin_flow_notes}. "
+        f"{mode_directive}"
+    )
+
+    whisk_subject = (
+        f"{character.name} from {universe.name} ({idea.prompt.strip()}), synthesized in a fresh "
+        f"dynamic pose, angle, and expression with motifs: {motifs}; iconic props: {props}; "
+        f"color cues: {colors}. Character likeness only from {subject_tag_text}."
+    )
+    whisk_scene = (
+        f"{mode_label} composition engineered for {placement_label} ({idea.placement}). "
+        f"{placement_flow} {mode_directive} {tattooability}"
+    )
+    whisk_style = (
+        f"{dna.substyle} tattoo execution transferring ONLY tattooing technique, line weight, "
+        f"needle shading, halftone grit, contrast, and layout adaptability from {style_tag_text} "
+        f"({artist.handle}): {dna.linework}; {dna.shading}; {dna.color_palette}; "
+        f"{dna.composition}; {dna.negative_space}; {dna.contrast_notes}. "
+        "NEVER copy the subject matter, pose, watermark, signature, or arm photo from style "
+        "references."
+    )
+
+    negative_constraints = [
+        *MODE_NEGATIVE_CONSTRAINTS[idea.output_mode],
+        *COMMON_NEGATIVE_CONSTRAINTS,
+        "exact copy of any single subject reference static frame",
+        "arm photo copied from style reference",
+    ]
+
+    brief_for_lint = TattooBrief(
+        brief_id=f"exec-{character.id}-{artist.id}",
+        date="execution",
+        character=character,
+        universe=universe,
+        artist=artist,
+        placement=idea.placement,
+        output_mode=idea.output_mode,
+        subject_refs=[
+            ReferenceImage(
+                role="subject",
+                source=item.candidate.source,
+                label=item.candidate.caption or item.candidate.image_id,
+                local_path=item.candidate.image_path or None,
+                source_url=item.candidate.source_url or None,
+            )
+            for item in selected_character_images
+        ],
+        style_refs=[
+            ReferenceImage(
+                role="style",
+                source="artist_work",
+                label=item.work.title,
+                local_path=item.work.image_path,
+                source_url=item.work.source_url,
+            )
+            for item in selected_artist_works
+        ],
+    )
+
+    preliminary = CompiledPrompt(
+        universal_prompt=universal_prompt,
+        gemini_instruction=gemini_instruction,
+        flux_instruction=flux_instruction,
+        whisk_subject=whisk_subject,
+        whisk_scene=whisk_scene,
+        whisk_style=whisk_style,
+        negative_constraints=negative_constraints,
+        lint_issues=[],
+    )
+    issues = lint_prompt(preliminary, brief_for_lint)
+    return preliminary.model_copy(update={"lint_issues": issues})

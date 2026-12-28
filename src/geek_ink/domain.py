@@ -156,3 +156,132 @@ class RunManifest(DomainModel):
     count_requested: int = Field(ge=0)
     total_estimated_cost_usd: float = Field(ge=0.0)
     items: list[RunItemRecord] = Field(default_factory=list)
+
+
+CompositionType = Literal[
+    "dynamic_action",
+    "bust_portrait",
+    "panel_collage",
+    "silhouette_badge",
+    "full_limb_flow",
+]
+PaletteMode = Literal[
+    "full_color",
+    "duotone_accent",
+    "black_and_grey",
+    "pure_blackwork",
+]
+
+
+class TattooIdea(DomainModel):
+    prompt: str
+    placement: Placement = "forearm"
+    output_mode: OutputMode = "flash_sheet"
+    pinned_artist_id: str | None = None
+    user_reference_paths: list[str] = Field(default_factory=list)
+
+
+class CharacterMatch(DomainModel):
+    character: CharacterSpec
+    universe: Universe
+    score: float
+    matched_terms: list[str]
+    rationale: str
+
+
+class ArtistMatchBreakdown(DomainModel):
+    style_mood_score: float
+    universe_affinity_score: float
+    placement_scale_score: float
+    color_mode_score: float
+    total_score: float
+
+
+class ArtistMatch(DomainModel):
+    artist: ArtistStyleProfile
+    breakdown: ArtistMatchBreakdown
+    matched_signals: list[str]
+    rationale: str
+
+
+class ArtistSelection(DomainModel):
+    selected: ArtistMatch
+    pinned: bool
+    suggestions: list[ArtistMatch]
+
+
+class CharacterCandidateImage(DomainModel):
+    image_id: str
+    character_id: str
+    image_path: str
+    source: str
+    source_url: str = ""
+    pin_url: str = ""
+    caption: str = ""
+    pose_tag: str = ""
+    angle_tag: str = ""
+    expression_tag: str = ""
+    composition_type: CompositionType = "dynamic_action"
+    mood_tags: list[str] = Field(default_factory=list)
+
+
+class SelectedCharacterImage(DomainModel):
+    candidate: CharacterCandidateImage
+    relevance_score: float
+    diversity_score: float
+    mmr_score: float
+    selection_rank: int
+    max_similarity_to_selected: float
+    rationale: str
+
+
+class ArtistWork(DomainModel):
+    work_id: str
+    artist_id: str
+    title: str
+    universe_tags: list[str]
+    character_tags: list[str]
+    composition_type: CompositionType
+    palette_mode: PaletteMode
+    placement: Placement
+    tattoo_technique_tags: list[str]
+    mood_tags: list[str] = Field(default_factory=list)
+    image_path: str | None = None
+    source_url: str | None = None
+    pin_url: str = ""
+    notes: str = ""
+
+
+class SelectedArtistWork(DomainModel):
+    work: ArtistWork
+    artist_match_score: float
+    universe_character_score: float
+    adaptation_score: float
+    total_score: float
+    paired_character_image_ids: list[str]
+    rationale: str
+
+
+class ExecutionPlan(DomainModel):
+    execution_id: str
+    idea: TattooIdea
+    character_match: CharacterMatch
+    artist_selection: ArtistSelection
+    candidate_pool_size: int
+    selected_character_images: list[SelectedCharacterImage]
+    rejected_near_duplicates: list[str]
+    character_similarity_matrix: dict[str, dict[str, float]]
+    selected_artist_works: list[SelectedArtistWork]
+    compiled_prompt: CompiledPrompt
+
+
+class ExecutionResult(DomainModel):
+    plan: ExecutionPlan
+    generator: str
+    model: str
+    output_image: str
+    report_html: str
+    comparison_image: str | None = None
+    plan_json: str
+    prompt_file: str
+    refined_brief_file: str | None = None

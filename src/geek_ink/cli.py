@@ -9,8 +9,10 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from geek_ink.catalog import CatalogError, load_catalog
-from geek_ink.domain import OutputMode, Placement, ReferenceImage, TattooBrief
+from geek_ink.catalog import Catalog, CatalogError, load_catalog
+from geek_ink.cli_generators import CLIGeneratorError
+from geek_ink.domain import OutputMode, Placement, ReferenceImage, TattooBrief, TattooIdea
+from geek_ink.executor import execute_tattoo_idea
 from geek_ink.gallery import build_index_gallery, build_run_gallery
 from geek_ink.pinterest import (
     PinterestConfigError,
@@ -26,6 +28,7 @@ from geek_ink.providers import (
     ProviderRequestError,
     get_provider,
 )
+from geek_ink.works_catalog import WorksCatalogError, load_artist_works, load_candidate_pool
 
 
 def _parse_date(raw: str | None) -> date:
@@ -50,10 +53,10 @@ def _ref_from_arg(value: str, role: str) -> ReferenceImage:
 
 def _cmd_providers() -> int:
     print(
-        f"{'Provider':<10} {'Env Key':<16} {'Set':<5} "
+        f"{'Provider':<10} {'Env Key':<20} {'Set':<5} "
         f"{'1K':<8} {'2K':<8} {'4K':<8} {'4/day(1K)':<10}"
     )
-    print("-" * 74)
+    print("-" * 78)
     for summary in PROVIDER_SUMMARIES:
         if summary.env_var is None:
             env_label = "(none)"
@@ -65,7 +68,7 @@ def _cmd_providers() -> int:
         c2 = summary.costs["2K"]
         c4 = summary.costs["4K"]
         print(
-            f"{summary.name:<10} {env_label:<16} {configured:<5} "
+            f"{summary.name:<10} {env_label:<20} {configured:<5} "
             f"${c1:<7.4f} ${c2:<7.4f} ${c4:<7.4f} ${c1 * 4:<9.4f}"
         )
     print()
@@ -76,12 +79,17 @@ def _cmd_providers() -> int:
     return 0
 
 
+def _load_optional_catalog(catalog_dir: str | None) -> Catalog:
+    return load_catalog(Path(catalog_dir) if catalog_dir else None)
+
+
 def _cmd_catalog_list(
     show_universes: bool,
     show_artists: bool,
     category: str | None = None,
+    catalog_dir: str | None = None,
 ) -> int:
-    catalog = load_catalog()
+    catalog = _load_optional_catalog(catalog_dir)
     list_all = not show_universes and not show_artists
     if list_all or show_universes:
         print("Universes and characters:")
@@ -125,7 +133,7 @@ def _cmd_pinterest_fetch(args: argparse.Namespace) -> int:
 
 
 def _cmd_prompt_compile(args: argparse.Namespace) -> int:
-    catalog = load_catalog()
+    catalog = _load_optional_catalog(args.catalog_dir)
     character = catalog.get_character(args.character)
     universe = catalog.get_universe(character.universe_id)
     artist = catalog.get_artist(args.artist)
@@ -163,7 +171,7 @@ def _cmd_prompt_compile(args: argparse.Namespace) -> int:
 
 def _cmd_daily(args: argparse.Namespace) -> int:
     run_date = _parse_date(args.date)
-    catalog = load_catalog()
+    catalog = _load_optional_catalog(args.catalog_dir)
     provider = get_provider(args.provider)
     runs_dir = Path(args.runs_dir)
     refs_dir = Path("references") if Path("references").is_dir() else None
@@ -205,6 +213,79 @@ def _cmd_gallery_build(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_execute(args: argparse.Namespace) -> int:
+    catalog = _load_optional_catalog(args.catalog_dir)
+    works_path = Path(args.works_manifest) if args.works_manifest else None
+    works_dir = Path(args.works_dir) if args.works_dir else None
+    works = load_artist_works(catalog, works_path=works_path, works_dir=works_dir)
+    candidates = load_candidate_pool(Path(args.candidates_manifest))
+
+    placement: Placement = args.placement
+    mode: OutputMode = args.mode
+    idea = TattooIdea(
+        prompt=args.idea,
+        placement=placement,
+        output_mode=mode,
+        pinned_artist_id=args.artist,
+    )
+    output_dir = Path(args.output_dir)
+    result = execute_tattoo_idea(
+        idea=idea,
+        catalog=catalog,
+        works=works,
+        candidates=candidates,
+        output_dir=output_dir,
+        generator=args.generator,
+        resolution=args.resolution,
+    )
+    plan = result.plan
+    char_match = plan.character_match
+    artist_sel = plan.artist_selection
+    mode_label = "PINNED" if artist_sel.pinned else "AUTO-SELECTED"
+    top_names = ", ".join(
+        f"{m.artist.id} ({m.breakdown.total_score:.2f})" for m in artist_sel.suggestions
+    )
+    selected_char_ids = ", ".join(
+        item.candidate.image_id for item in plan.selected_character_images
+    )
+    rejected_ids = ", ".join(plan.rejected_near_duplicates) or "(none)"
+    selected_work_ids = ", ".join(item.work.work_id for item in plan.selected_artist_works)
+
+    print(f"Execution: {plan.execution_id}")
+    print(
+        f"Stage 1 (Character): {char_match.character.name} "
+        f"[{char_match.universe.id}] score={char_match.score:.2f}"
+    )
+    print(
+        f"Stage 2 (Artist):    {artist_sel.selected.artist.name} "
+        f"({artist_sel.selected.artist.handle}) [{mode_label}] "
+        f"total={artist_sel.selected.breakdown.total_score:.4f}"
+    )
+    print(f"  Top-3 suggestions: {top_names}")
+    print(
+        f"Stage 3 (Char Refs): selected {len(plan.selected_character_images)}/"
+        f"{plan.candidate_pool_size} [{selected_char_ids}]"
+    )
+    print(f"  Rejected dups:     {rejected_ids}")
+    print(
+        f"Stage 4 (Works):     selected {len(plan.selected_artist_works)} "
+        f"[{selected_work_ids}]"
+    )
+    print(
+        f"Stage 5 (Generate):  {result.generator} ({result.model}) "
+        f"lint_issues={len(plan.compiled_prompt.lint_issues)}"
+    )
+    print(f"  Output image: {result.output_image}")
+    print(f"  Plan JSON:    {result.plan_json}")
+    print(f"  Prompt file:  {result.prompt_file}")
+    if result.refined_brief_file:
+        print(f"  Refined brief: {result.refined_brief_file}")
+    if result.comparison_image:
+        print(f"  Comparison:   {result.comparison_image}")
+    print(f"  Report HTML:  {result.report_html}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="geek-ink",
@@ -223,6 +304,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--category",
         help="Filter artist style profiles by category.",
     )
+    cat_list.add_argument("--catalog-dir", help="Optional custom catalog directory.")
 
     pin_p = sub.add_parser("pinterest", help="Fetch or download Pinterest reference images.")
     pin_sub = pin_p.add_subparsers(dest="pinterest_cmd", required=True)
@@ -258,6 +340,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     prompt_compile.add_argument("--subject-ref", action="append")
     prompt_compile.add_argument("--style-ref", action="append")
+    prompt_compile.add_argument("--catalog-dir", help="Optional custom catalog directory.")
     prompt_compile.add_argument("--json", action="store_true")
 
     daily_p = sub.add_parser("daily", help="Run an idempotent daily batch and build galleries.")
@@ -266,7 +349,7 @@ def build_parser() -> argparse.ArgumentParser:
     daily_p.add_argument(
         "--provider",
         default="stub",
-        choices=["stub", "gemini", "fal", "bfl"],
+        choices=["stub", "gemini", "fal", "bfl", "modal"],
     )
     daily_p.add_argument(
         "--mode",
@@ -275,12 +358,51 @@ def build_parser() -> argparse.ArgumentParser:
     )
     daily_p.add_argument("--resolution", default="1K", choices=["1K", "2K", "4K"])
     daily_p.add_argument("--runs-dir", default="runs")
+    daily_p.add_argument("--catalog-dir", help="Optional custom catalog directory.")
     daily_p.add_argument("--force", action="store_true")
 
     gal_p = sub.add_parser("gallery", help="Rebuild static HTML galleries from manifests.")
     gal_sub = gal_p.add_subparsers(dest="gallery_cmd", required=True)
     gal_build = gal_sub.add_parser("build", help="Build daily and index HTML galleries.")
     gal_build.add_argument("--runs-dir", default="runs")
+
+    exec_p = sub.add_parser(
+        "execute",
+        help="Execute Stages 1-5 for a tattoo idea and build a visual HTML report.",
+    )
+    exec_p.add_argument("--idea", required=True, help="Free-text tattoo idea prompt.")
+    exec_p.add_argument("--artist", help="Optional pinned artist ID.")
+    exec_p.add_argument(
+        "--placement",
+        default="forearm",
+        choices=["forearm", "upper_arm_sleeve", "calf", "shoulder_blade", "chest", "thigh"],
+    )
+    exec_p.add_argument(
+        "--mode",
+        default="flash_sheet",
+        choices=["flash_sheet", "on_skin"],
+    )
+    exec_p.add_argument(
+        "--candidates-manifest",
+        required=True,
+        help="Path to candidates.json or directory containing it.",
+    )
+    exec_p.add_argument(
+        "--works-manifest",
+        help="Optional path to artist works JSON (defaults to catalog/artist_works.json).",
+    )
+    exec_p.add_argument(
+        "--works-dir",
+        help="Optional directory containing <work_id>.png or .jpg image overrides.",
+    )
+    exec_p.add_argument(
+        "--generator",
+        default="stub",
+        choices=["stub", "gemini", "fal", "bfl", "modal", "agy", "claude", "claude+agy"],
+    )
+    exec_p.add_argument("--resolution", default="1K", choices=["1K", "2K", "4K"])
+    exec_p.add_argument("--catalog-dir", help="Optional custom catalog directory.")
+    exec_p.add_argument("--output-dir", default="runs/executions/latest")
 
     return parser
 
@@ -292,7 +414,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "providers":
             return _cmd_providers()
         if args.command == "catalog" and args.catalog_cmd == "list":
-            return _cmd_catalog_list(args.universes, args.artists, args.category)
+            return _cmd_catalog_list(
+                args.universes,
+                args.artists,
+                args.category,
+                args.catalog_dir,
+            )
         if args.command == "pinterest" and args.pinterest_cmd == "fetch":
             return _cmd_pinterest_fetch(args)
         if args.command == "prompt" and args.prompt_cmd == "compile":
@@ -301,12 +428,16 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_daily(args)
         if args.command == "gallery" and args.gallery_cmd == "build":
             return _cmd_gallery_build(args)
+        if args.command == "execute":
+            return _cmd_execute(args)
     except (
         CatalogError,
+        CLIGeneratorError,
         PinterestConfigError,
         PinterestRequestError,
         ProviderConfigError,
         ProviderRequestError,
+        WorksCatalogError,
         ValueError,
     ) as exc:
         print(f"Error: {exc}", file=sys.stderr)

@@ -24,7 +24,17 @@ DEFAULT_MAX_RETRIES = 2
 GEMINI_COSTS: dict[str, float] = {"1K": 0.039, "2K": 0.0504, "4K": 0.113}
 FAL_COSTS: dict[str, float] = {"1K": 0.04, "2K": 0.06, "4K": 0.10}
 BFL_COSTS: dict[str, float] = {"1K": 0.04, "2K": 0.05, "4K": 0.08}
+MODAL_COSTS: dict[str, float] = {"1K": 0.0025, "2K": 0.0045, "4K": 0.0080}
 STUB_COSTS: dict[str, float] = {"1K": 0.0, "2K": 0.0, "4K": 0.0}
+
+_MODAL_BASE_DIMENSIONS: dict[str, tuple[int, int]] = {
+    "3:4": (896, 1152),
+    "1:1": (1024, 1024),
+    "9:16": (768, 1344),
+}
+_MODAL_DEFAULT_DIMENSIONS: tuple[int, int] = (896, 1152)
+_MODAL_MAX_DIM = 1536
+_MODAL_MAX_STYLE_REFS = 3
 
 
 class ProviderConfigError(RuntimeError):
@@ -83,6 +93,13 @@ PROVIDER_SUMMARIES: tuple[ProviderSummary, ...] = (
         default_model="flux-kontext-pro",
         costs=BFL_COSTS,
         notes="Black Forest Labs async polling FLUX Kontext API.",
+    ),
+    ProviderSummary(
+        name="modal",
+        env_var="MODAL_ENDPOINT_URL",
+        default_model="stabilityai/stable-diffusion-xl-base-1.0",
+        costs=MODAL_COSTS,
+        notes="Ungated SDXL/Illustrious with IP-Adapter and ControlNet on Modal L40S.",
     ),
 )
 
@@ -518,6 +535,172 @@ class BflImageProvider:
         )
 
 
+def _parse_float_env(name: str, default: float) -> float:
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        return float(raw)
+    except ValueError as exc:
+        raise ProviderConfigError(f"Invalid float for {name}: {raw!r}") from exc
+
+
+def _parse_int_env(name: str, default: int) -> int:
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        return int(raw)
+    except ValueError as exc:
+        raise ProviderConfigError(f"Invalid int for {name}: {raw!r}") from exc
+
+
+def _resolve_modal_dimensions(aspect_ratio: str, resolution: str) -> tuple[int, int]:
+    width, height = _MODAL_BASE_DIMENSIONS.get(aspect_ratio, _MODAL_DEFAULT_DIMENSIONS)
+    if resolution.upper() == "2K":
+        scaled_w = (round(width * 1.25) // 64) * 64
+        scaled_h = (round(height * 1.25) // 64) * 64
+        if scaled_w <= _MODAL_MAX_DIM and scaled_h <= _MODAL_MAX_DIM:
+            return scaled_w, scaled_h
+    return width, height
+
+
+class ModalImageProvider:
+    name = "modal"
+    default_model = "stabilityai/stable-diffusion-xl-base-1.0"
+
+    def __init__(
+        self,
+        endpoint_url: str | None = None,
+        api_key: str | None = None,
+        model: str | None = None,
+        style_scale: float | None = None,
+        controlnet_scale: float | None = None,
+        steps: int | None = None,
+        client: httpx.Client | None = None,
+        sleep_fn: Callable[[float], None] = time.sleep,
+    ) -> None:
+        self._endpoint_url = (
+            endpoint_url if endpoint_url is not None else os.environ.get("MODAL_ENDPOINT_URL", "")
+        )
+        self._api_key = (
+            api_key if api_key is not None else os.environ.get("GEEK_INK_MODAL_API_KEY", "")
+        )
+        if model is not None:
+            self.default_model = model
+        self._style_scale = (
+            style_scale
+            if style_scale is not None
+            else _parse_float_env("GEEK_INK_MODAL_STYLE_SCALE", 0.85)
+        )
+        self._controlnet_scale = (
+            controlnet_scale
+            if controlnet_scale is not None
+            else _parse_float_env("GEEK_INK_MODAL_CONTROLNET_SCALE", 0.55)
+        )
+        self._steps = steps if steps is not None else _parse_int_env("GEEK_INK_MODAL_STEPS", 30)
+        self._client = client
+        self._sleep_fn = sleep_fn
+
+    def estimated_cost_usd(self, resolution: str) -> float:
+        return _lookup_cost(MODAL_COSTS, resolution)
+
+    def _encode_subject_ref(self, request: GenerationRequest) -> str | None:
+        for ref in request.brief.subject_refs:
+            loaded = _load_local_image(ref)
+            if loaded is not None:
+                data, _ = loaded
+                return base64.b64encode(data).decode("ascii")
+        return None
+
+    def _encode_style_refs(self, request: GenerationRequest) -> list[str]:
+        encoded: list[str] = []
+        for ref in request.brief.style_refs:
+            if len(encoded) >= _MODAL_MAX_STYLE_REFS:
+                break
+            loaded = _load_local_image(ref)
+            if loaded is not None:
+                data, _ = loaded
+                encoded.append(base64.b64encode(data).decode("ascii"))
+        return encoded
+
+    def generate(self, request: GenerationRequest) -> GenerationResult:
+        endpoint_url = self._endpoint_url.strip()
+        if not endpoint_url:
+            raise ProviderConfigError(
+                "MODAL_ENDPOINT_URL is required for provider 'modal'. Set it in your environment."
+            )
+        api_key = self._api_key.strip()
+        if not api_key:
+            raise ProviderConfigError(
+                "GEEK_INK_MODAL_API_KEY is required for provider 'modal'. "
+                "Set it in your environment."
+            )
+
+        width, height = _resolve_modal_dimensions(request.aspect_ratio, request.resolution)
+        body: dict[str, Any] = {
+            "prompt": request.compiled.universal_prompt,
+            "negative_prompt": ", ".join(request.compiled.negative_constraints),
+            "subject_image_b64": self._encode_subject_ref(request),
+            "style_images_b64": self._encode_style_refs(request),
+            "width": width,
+            "height": height,
+            "steps": self._steps,
+            "guidance_scale": 7.0,
+            "controlnet_scale": self._controlnet_scale,
+            "style_scale": self._style_scale,
+        }
+
+        owns_client = self._client is None
+        client = self._client or httpx.Client(timeout=300.0, follow_redirects=True)
+        try:
+            response = _send_with_retry(
+                client,
+                "POST",
+                endpoint_url,
+                headers={"Authorization": f"Bearer {api_key}"},
+                json=body,
+                sleep_fn=self._sleep_fn,
+            )
+            payload = response.json()
+        except ValueError as exc:
+            raise ProviderRequestError(f"Invalid JSON from Modal endpoint: {exc}") from exc
+        finally:
+            if owns_client:
+                client.close()
+
+        if not isinstance(payload, dict):
+            raise ProviderRequestError("Unexpected non-object Modal response.")
+        raw_image = payload.get("image_b64")
+        if not isinstance(raw_image, str) or not raw_image.strip():
+            raise ProviderRequestError("Modal response missing 'image_b64'.")
+        try:
+            image_bytes = base64.b64decode(raw_image)
+        except ValueError as exc:
+            raise ProviderRequestError(f"Invalid base64 image in Modal response: {exc}") from exc
+
+        mime_type = str(payload.get("mime_type") or "image/png")
+        model = str(payload.get("base_model") or self.default_model)
+        metadata: dict[str, str] = {
+            "resolution": request.resolution,
+            "aspect_ratio": request.aspect_ratio,
+            "width": str(width),
+            "height": str(height),
+        }
+        for key in ("seed", "elapsed_seconds", "gpu"):
+            if payload.get(key) is not None:
+                metadata[key] = str(payload[key])
+
+        return GenerationResult(
+            provider=self.name,
+            model=model,
+            image_bytes=image_bytes,
+            mime_type=mime_type,
+            estimated_cost_usd=self.estimated_cost_usd(request.resolution),
+            metadata=metadata,
+        )
+
+
 class StubImageProvider:
     """Deterministic offline provider rendering a 1024x1024 dark-studio proof card."""
 
@@ -651,6 +834,7 @@ PROVIDER_REGISTRY: dict[str, Callable[..., ImageProvider]] = {
     "gemini": GeminiImageProvider,
     "fal": FalImageProvider,
     "bfl": BflImageProvider,
+    "modal": ModalImageProvider,
 }
 
 

@@ -11,7 +11,6 @@ import httpx
 import pytest
 from PIL import Image
 
-from geek_ink.catalog import load_catalog
 from geek_ink.domain import GenerationRequest, ReferenceImage, TattooBrief
 from geek_ink.prompt_engine import compile_prompt
 from geek_ink.providers import (
@@ -23,6 +22,7 @@ from geek_ink.providers import (
     StubImageProvider,
     get_provider,
 )
+from tests.fixture_catalog import load_fixture_catalog
 
 
 def _png_bytes(color: tuple[int, int, int] = (10, 90, 140)) -> bytes:
@@ -37,12 +37,12 @@ def _make_request(tmp_path: Path) -> GenerationRequest:
     subj_file.write_bytes(_png_bytes((200, 30, 30)))
     style_file.write_bytes(_png_bytes((30, 200, 30)))
 
-    catalog = load_catalog()
+    catalog = load_fixture_catalog()
     universe = catalog.get_universe("star_wars")
     character = catalog.get_character("darth_vader")
-    artist = catalog.get_artist("thomas_carli_jarlier")
+    artist = catalog.get_artist("fixture_dark_noir")
     brief = TattooBrief(
-        brief_id="2026-12-28-darth_vader-thomas_carli_jarlier",
+        brief_id="2026-12-28-darth_vader-fixture_dark_noir",
         date="2026-12-28",
         character=character,
         universe=universe,
@@ -61,7 +61,7 @@ def _make_request(tmp_path: Path) -> GenerationRequest:
             ReferenceImage(
                 role="style",
                 source="local",
-                label="Jarlier black and grey ref",
+                label="Dark noir black and grey ref",
                 local_path=str(style_file),
             )
         ],
