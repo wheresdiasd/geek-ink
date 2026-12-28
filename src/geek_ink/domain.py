@@ -57,10 +57,13 @@ class ArtistStyleProfile(DomainModel):
     id: str = Field(min_length=1)
     name: str = Field(min_length=1)
     handle: str = Field(min_length=1)
+    instagram_url: str = ""
+    category: str = "anime_manga"
     region: str = Field(min_length=1)
     specialties: list[str] = Field(min_length=1)
     style_dna: StyleDNA
     inspiration_notes: str = Field(min_length=1)
+    pinterest_queries: list[str] = Field(default_factory=list)
     default_reference_urls: list[str] = Field(default_factory=list)
 
 

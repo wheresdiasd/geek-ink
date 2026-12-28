@@ -76,7 +76,11 @@ def _cmd_providers() -> int:
     return 0
 
 
-def _cmd_catalog_list(show_universes: bool, show_artists: bool) -> int:
+def _cmd_catalog_list(
+    show_universes: bool,
+    show_artists: bool,
+    category: str | None = None,
+) -> int:
     catalog = load_catalog()
     list_all = not show_universes and not show_artists
     if list_all or show_universes:
@@ -88,9 +92,23 @@ def _cmd_catalog_list(show_universes: bool, show_artists: bool) -> int:
     if list_all or show_artists:
         if list_all:
             print()
-        print("Artist style profiles:")
-        for artist in catalog.artists:
-            print(f"  {artist.id}: {artist.name} ({artist.handle}, {artist.region})")
+        artists = (
+            [a for a in catalog.artists if a.category == category]
+            if category
+            else list(catalog.artists)
+        )
+        header = (
+            f"Artist style profiles ({len(artists)}, category={category}):"
+            if category
+            else f"Artist style profiles ({len(artists)}):"
+        )
+        print(header)
+        for artist in artists:
+            url_suffix = f" | {artist.instagram_url}" if artist.instagram_url else ""
+            print(
+                f"  {artist.id}: {artist.name} ({artist.handle}, {artist.region}, "
+                f"{artist.category}){url_suffix}"
+            )
     return 0
 
 
@@ -201,6 +219,10 @@ def build_parser() -> argparse.ArgumentParser:
     cat_list = catalog_sub.add_parser("list", help="List catalog entries.")
     cat_list.add_argument("--universes", action="store_true", help="List universes and characters.")
     cat_list.add_argument("--artists", action="store_true", help="List artist style profiles.")
+    cat_list.add_argument(
+        "--category",
+        help="Filter artist style profiles by category.",
+    )
 
     pin_p = sub.add_parser("pinterest", help="Fetch or download Pinterest reference images.")
     pin_sub = pin_p.add_subparsers(dest="pinterest_cmd", required=True)
@@ -270,7 +292,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "providers":
             return _cmd_providers()
         if args.command == "catalog" and args.catalog_cmd == "list":
-            return _cmd_catalog_list(args.universes, args.artists)
+            return _cmd_catalog_list(args.universes, args.artists, args.category)
         if args.command == "pinterest" and args.pinterest_cmd == "fetch":
             return _cmd_pinterest_fetch(args)
         if args.command == "prompt" and args.prompt_cmd == "compile":

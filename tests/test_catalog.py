@@ -16,7 +16,7 @@ def test_load_real_catalog_has_expected_counts_and_unique_ids() -> None:
     catalog = load_catalog()
     assert len(catalog.universes) == 8
     assert len(catalog.all_characters()) == 28
-    assert len(catalog.artists) == 10
+    assert len(catalog.artists) == 50
 
     universe_ids = [u.id for u in catalog.universes]
     assert len(universe_ids) == len(set(universe_ids))
@@ -26,6 +26,9 @@ def test_load_real_catalog_has_expected_counts_and_unique_ids() -> None:
 
     artist_ids = [a.id for a in catalog.artists]
     assert len(artist_ids) == len(set(artist_ids))
+
+    artist_handles = [a.handle.lower() for a in catalog.artists]
+    assert len(artist_handles) == len(set(artist_handles))
 
 
 def test_real_catalog_entries_have_populated_fields() -> None:
@@ -40,6 +43,11 @@ def test_real_catalog_entries_have_populated_fields() -> None:
             assert character.pinterest_queries
 
     for artist in catalog.artists:
+        assert artist.handle.startswith("@")
+        expected_url = f"https://www.instagram.com/{artist.handle.removeprefix('@')}/"
+        assert artist.instagram_url == expected_url
+        assert artist.category
+        assert artist.pinterest_queries
         assert artist.specialties
         assert artist.inspiration_notes
         dna = artist.style_dna
@@ -57,7 +65,7 @@ def test_catalog_lookups_return_items_and_raise_on_unknown_id() -> None:
     catalog = load_catalog()
     assert catalog.get_universe("marvel").name == "Marvel"
     assert catalog.get_character("guts").universe_id == "anime_manga"
-    assert catalog.get_artist("p_nut").handle == "@ink_by_pnut"
+    assert catalog.get_artist("p_nut").handle == "@ink.by.pnut"
 
     with pytest.raises(CatalogError):
         catalog.get_universe("missing_universe")
@@ -209,4 +217,70 @@ def test_load_catalog_rejects_duplicate_artist_ids(tmp_path: Path) -> None:
     )
 
     with pytest.raises(CatalogError, match="Duplicate artist id"):
+        load_catalog(tmp_path)
+
+
+def test_load_catalog_rejects_duplicate_artist_handles(tmp_path: Path) -> None:
+    (tmp_path / "universes.json").write_text(
+        json.dumps(
+            {
+                "universes": [
+                    {
+                        "id": "marvel",
+                        "name": "Marvel",
+                        "category": "comics",
+                        "description": "Heroes",
+                        "characters": [
+                            {
+                                "id": "spider_man",
+                                "name": "Spider-Man",
+                                "universe_id": "marvel",
+                                "visual_motifs": ["webs"],
+                                "iconic_props": ["mask"],
+                                "color_cues": ["red"],
+                                "pinterest_queries": ["spider man"],
+                            }
+                        ],
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    base_dna = {
+        "substyle": "ink",
+        "linework": "bold",
+        "shading": "none",
+        "color_palette": "black",
+        "composition": "centered",
+        "negative_space": "wide",
+        "contrast_notes": "sharp",
+        "skin_flow_notes": "flat",
+    }
+    artists = [
+        {
+            "id": "artist_one",
+            "name": "One",
+            "handle": "@SameHandle",
+            "region": "USA",
+            "specialties": ["ink"],
+            "style_dna": base_dna,
+            "inspiration_notes": "style only",
+        },
+        {
+            "id": "artist_two",
+            "name": "Two",
+            "handle": "@samehandle",
+            "region": "UK",
+            "specialties": ["ink"],
+            "style_dna": base_dna,
+            "inspiration_notes": "style only",
+        },
+    ]
+    (tmp_path / "artists.json").write_text(
+        json.dumps({"artists": artists}),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(CatalogError, match="Duplicate artist handle"):
         load_catalog(tmp_path)

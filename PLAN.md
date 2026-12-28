@@ -7,7 +7,7 @@ This plan defines a tiered draft-and-refine geek tattoo studio targeting 5 accep
 The repository already ships a file-backed Python CLI and static review gallery with no database or frontend server.
 
 - `catalog/universes.json` stores 8 geek universes and 28 characters (Marvel, DC, Star Wars, Disney, Capcom and fighting games, anime and manga, video games, and sci-fi and fantasy).
-- `catalog/artists.json` stores 10 researched geek tattoo artist style profiles with structured `StyleDNA` fields.
+- `catalog/artists.json` stores 50 researched Instagram geek tattoo artist style profiles with verified handles, `instagram_url`, `category`, `pinterest_queries`, and structured `StyleDNA` fields.
 - `src/geek_ink/prompt_engine.py` compiles role-separated multi-reference prompts (`[IMAGE 1: SUBJECT_REFERENCE]` and `[IMAGE 2: STYLE_REFERENCE]`) and runs a deterministic static linter.
 - `src/geek_ink/pinterest.py` exposes `rss`, `serpapi`, `api_v5`, and `local` Pinterest adapters.
 - `src/geek_ink/providers.py` exposes `stub`, `gemini`, `fal`, and `bfl` image generation adapters with retries and typed errors.

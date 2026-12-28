@@ -67,6 +67,7 @@ def _validate_catalog(
     seen_universes: set[str] = set()
     seen_characters: set[str] = set()
     seen_artists: set[str] = set()
+    seen_handles: set[str] = set()
 
     for universe in universes:
         if universe.id in seen_universes:
@@ -87,6 +88,10 @@ def _validate_catalog(
         if artist.id in seen_artists:
             raise CatalogError(f"Duplicate artist id: {artist.id}")
         seen_artists.add(artist.id)
+        normalized_handle = artist.handle.lower()
+        if normalized_handle in seen_handles:
+            raise CatalogError(f"Duplicate artist handle: {artist.handle}")
+        seen_handles.add(normalized_handle)
 
     if not universes:
         raise CatalogError("Catalog must define at least one universe")
