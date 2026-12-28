@@ -1,0 +1,76 @@
+{
+  "references": {
+    "spider_man": [
+      {
+        "role": "subject",
+        "source": "local_sample",
+        "label": "Spider-Man crouched rooftop comic ink silhouette",
+        "source_url": "https://www.pinterest.com/search/pins/?q=spider%20man%20comic%20ink",
+        "attribution": "Curated offline sample metadata (replace with downloaded pin image)"
+      }
+    ],
+    "venom": [
+      {
+        "role": "subject",
+        "source": "local_sample",
+        "label": "Venom jagged symbiote jaw and crescent eye study",
+        "source_url": "https://www.pinterest.com/search/pins/?q=venom%20symbiote%20ink",
+        "attribution": "Curated offline sample metadata (replace with downloaded pin image)"
+      }
+    ],
+    "batman": [
+      {
+        "role": "subject",
+        "source": "local_sample",
+        "label": "Batman gothic gargoyle chiaroscuro cape study",
+        "source_url": "https://www.pinterest.com/search/pins/?q=batman%20gothic%20ink",
+        "attribution": "Curated offline sample metadata (replace with downloaded pin image)"
+      }
+    ],
+    "darth_vader": [
+      {
+        "role": "subject",
+        "source": "local_sample",
+        "label": "Darth Vader cracked obsidian helmet with crimson blade reflection",
+        "source_url": "https://www.pinterest.com/search/pins/?q=darth%20vader%20helmet%20art",
+        "attribution": "Curated offline sample metadata (replace with downloaded pin image)"
+      }
+    ],
+    "goku_ultra_instinct": [
+      {
+        "role": "subject",
+        "source": "local_sample",
+        "label": "Goku Ultra Instinct vertical manga panel aura study",
+        "source_url": "https://www.pinterest.com/search/pins/?q=goku%20ultra%20instinct%20manga",
+        "attribution": "Curated offline sample metadata (replace with downloaded pin image)"
+      }
+    ],
+    "guts": [
+      {
+        "role": "subject",
+        "source": "local_sample",
+        "label": "Guts Berserker wolf helm crosshatching panel study",
+        "source_url": "https://www.pinterest.com/search/pins/?q=guts%20berserk%20manga%20hatching",
+        "attribution": "Curated offline sample metadata (replace with downloaded pin image)"
+      }
+    ],
+    "malenia": [
+      {
+        "role": "subject",
+        "source": "local_sample",
+        "label": "Malenia winged Valkyrie helm with scarlet rot butterflies",
+        "source_url": "https://www.pinterest.com/search/pins/?q=malenia%20winged%20helm%20art",
+        "attribution": "Curated offline sample metadata (replace with downloaded pin image)"
+      }
+    ],
+    "ryu": [
+      {
+        "role": "subject",
+        "source": "local_sample",
+        "label": "Ryu sumi-e ink brush headband and Hadouken study",
+        "source_url": "https://www.pinterest.com/search/pins/?q=ryu%20sumi%20e%20ink",
+        "attribution": "Curated offline sample metadata (replace with downloaded pin image)"
+      }
+    ]
+  }
+}
