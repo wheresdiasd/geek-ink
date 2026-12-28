@@ -60,6 +60,7 @@ Check configured keys and estimated daily spend with `uv run geek-ink providers`
 
 ## Next steps
 
+- Read [PLAN.md](PLAN.md) for the reframed tiered draft-and-refine plan, monthly budget, and roadmap.
 - Read [docs/providers.md](docs/providers.md) to compare API costs and claim Google AI Ultra credits.
 - Read [docs/prompting.md](docs/prompting.md) to understand role separation and Whisk exports.
 - Read [docs/daily-workflow.md](docs/daily-workflow.md) to wire Pinterest boards, artist reference folders, and daily scheduling.
