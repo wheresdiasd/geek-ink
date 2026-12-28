@@ -1,0 +1,795 @@
+{
+  "universes": [
+    {
+      "id": "marvel",
+      "name": "Marvel",
+      "category": "comics",
+      "description": "High-kinetic superhero iconography rooted in urban Manhattan drama and mystic geometry.",
+      "characters": [
+        {
+          "id": "spider_man",
+          "name": "Spider-Man",
+          "universe_id": "marvel",
+          "visual_motifs": [
+            "angular white lens eyes with dark bevel frames",
+            "raised black webbing radiating from the nose bridge",
+            "dynamic crouched foreshortened perspective",
+            "fractured halftone skyline silhouette"
+          ],
+          "iconic_props": [
+            "tensioned silk web strands with anchor splatters",
+            "wrist web-shooter nozzle",
+            "chest spider emblem"
+          ],
+          "color_cues": [
+            "crimson red suit panels",
+            "deep cobalt blue shadows",
+            "crisp paper-white eye lenses"
+          ],
+          "pinterest_queries": [
+            "spider man comic cover pose dynamic ink",
+            "spider man mask close up neo traditional tattoo ref",
+            "spider man noir ink sketch silhouette"
+          ]
+        },
+        {
+          "id": "venom",
+          "name": "Venom",
+          "universe_id": "marvel",
+          "visual_motifs": [
+            "jagged liquid symbiote tendrils curling outward",
+            "oversized crescent white eyes tapering toward the temples",
+            "gleaming jagged teeth and coiled tongue",
+            "wet organic sheen against matte void blacks"
+          ],
+          "iconic_props": [
+            "elongated dripping symbiote jaw",
+            "white chest spider legs stretching around muscle contour"
+          ],
+          "color_cues": [
+            "obsidian black symbiote mass",
+            "electric indigo-blue rim highlights",
+            "sickly acid green saliva accents"
+          ],
+          "pinterest_queries": [
+            "venom symbiote portrait ink comic art",
+            "venom half face tattoo reference dark",
+            "eddie brock venom tendrils illustration"
+          ]
+        },
+        {
+          "id": "wolverine",
+          "name": "Wolverine",
+          "universe_id": "marvel",
+          "visual_motifs": [
+            "swept-back black cowl fins framing a snarling brow",
+            "crossed diagonal claw slash breaks",
+            "gritty crosshatched stubble and scarred knuckles",
+            "feral low-angle head tilt"
+          ],
+          "iconic_props": [
+            "three mirror-bright adamantium claws",
+            "cracked dog tags",
+            "torn yellow-and-black mask edge"
+          ],
+          "color_cues": [
+            "saturated amber yellow",
+            "steel silver claw reflections",
+            "dried crimson slash accents"
+          ],
+          "pinterest_queries": [
+            "wolverine comic art snarling close up",
+            "wolverine adamantium claws tattoo flash ref",
+            "logan old man ink hatching illustration"
+          ]
+        },
+        {
+          "id": "doctor_strange",
+          "name": "Doctor Strange",
+          "universe_id": "marvel",
+          "visual_motifs": [
+            "concentric sacred geometry eldritch mandalas",
+            "high flared collar with carved gold filigree",
+            "silver temple streaks against angular cheekbones",
+            "layered astral-plane portal rings"
+          ],
+          "iconic_props": [
+            "Eye of Agamotto amulet",
+            "Cloak of Levitation sweeping folds",
+            "hovering Tao Mandala spark rings"
+          ],
+          "color_cues": [
+            "deep sanctum crimson",
+            "midnight teal cloak shadows",
+            "molten amber rune glow"
+          ],
+          "pinterest_queries": [
+            "doctor strange mystic mandala comic illustration",
+            "eye of agamotto tattoo reference geometry",
+            "doctor strange cloak portrait ink art"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dc",
+      "name": "DC",
+      "category": "comics",
+      "description": "Gothic chiaroscuro mythmaking, stark silhouettes, and theatrical villainy.",
+      "characters": [
+        {
+          "id": "batman",
+          "name": "Batman",
+          "universe_id": "dc",
+          "visual_motifs": [
+            "razor-sharp cowl ears breaking through rain-streaked shadows",
+            "sweeping jagged cape morphing into a flock of bats",
+            "gothic gargoyle perch framing the torso",
+            "stark black-and-white chiaroscuro slit lighting"
+          ],
+          "iconic_props": [
+            "angular batarang",
+            "segmented utility belt",
+            "distant searchlight beam"
+          ],
+          "color_cues": [
+            "charcoal slate grey",
+            "solid matte black cape mass",
+            "pale moonlit blue-white rim"
+          ],
+          "pinterest_queries": [
+            "batman gothic gargoyle comic ink art",
+            "batman silhouette bats cape tattoo reference",
+            "dark knight chiaroscuro portrait drawing"
+          ]
+        },
+        {
+          "id": "joker",
+          "name": "Joker",
+          "universe_id": "dc",
+          "visual_motifs": [
+            "elongated manic grin cutting across hollowed cheeks",
+            "swept angular green curls and sharp shadowed brow",
+            "distorted playing-card framing elements",
+            "splattered laugh-track typography shards"
+          ],
+          "iconic_props": [
+            "blood-smudged Joker playing card",
+            "lapel flower",
+            "chattering teeth wind-up prop"
+          ],
+          "color_cues": [
+            "toxic emerald green hair",
+            "chalky bone white face",
+            "royal violet suit shadows with vermilion lips"
+          ],
+          "pinterest_queries": [
+            "joker comic portrait playing card ink",
+            "joker maniacal grin hatching illustration",
+            "killing joke style joker reference art"
+          ]
+        },
+        {
+          "id": "wonder_woman",
+          "name": "Wonder Woman",
+          "universe_id": "dc",
+          "visual_motifs": [
+            "classical Greek warrior profile with wind-swept dark hair",
+            "geometric star-crested tiara",
+            "radial golden aura framing raised gauntlets",
+            "olive branch and marble column fragments"
+          ],
+          "iconic_props": [
+            "coiled Lasso of Truth",
+            "battle-worn eagle shield",
+            "crossed Bracelets of Submission"
+          ],
+          "color_cues": [
+            "burnished antique gold",
+            "oxblood battle crimson",
+            "deep Aegean navy blue"
+          ],
+          "pinterest_queries": [
+            "wonder woman warrior comic portrait art",
+            "wonder woman shield lasso neo traditional ref",
+            "diana prince tiara ink illustration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "star_wars",
+      "name": "Star Wars",
+      "category": "sci_fi",
+      "description": "Industrial mythic silhouettes, luminous plasma blades, and weathered armored helmets.",
+      "characters": [
+        {
+          "id": "darth_vader",
+          "name": "Darth Vader",
+          "universe_id": "star_wars",
+          "visual_motifs": [
+            "domed obsidian helmet split by stark crimson blade reflection",
+            "triangular respirator grille with crisp bevel highlights",
+            "billowing dark cloak echoing cathedral arches",
+            "shattered Death Star orbital arc behind the shoulders"
+          ],
+          "iconic_props": [
+            "ignited crimson lightsaber blade",
+            "ribbed hilt emitter",
+            "lit chest control box"
+          ],
+          "color_cues": [
+            "gloss-to-matte obsidian black",
+            "laser crimson edge glow",
+            "cold steel-blue secondary bounce light"
+          ],
+          "pinterest_queries": [
+            "darth vader helmet crimson reflection art",
+            "darth vader cracked mask comic illustration",
+            "darth vader dark silhouette tattoo reference"
+          ]
+        },
+        {
+          "id": "ahsoka_tano",
+          "name": "Ahsoka Tano",
+          "universe_id": "star_wars",
+          "visual_motifs": [
+            "striped blue-and-white montrals and flowing lekku",
+            "symmetrical white facial markings with sharp eyes",
+            "poised reverse-grip duelist stance",
+            "subtle owl convor silhouette tucked into negative space"
+          ],
+          "iconic_props": [
+            "twin white-bladed curved lightsabers",
+            "woven warrior belt",
+            "geometric fulcrum sigil"
+          ],
+          "color_cues": [
+            "burnt terracotta orange skin",
+            "ice-white plasma blade glow",
+            "slate indigo head-tail stripes"
+          ],
+          "pinterest_queries": [
+            "ahsoka tano dual lightsabers portrait art",
+            "ahsoka fulcrum ink illustration",
+            "ahsoka tano tattoo reference clean line"
+          ]
+        },
+        {
+          "id": "mandalorian",
+          "name": "Mandalorian",
+          "universe_id": "star_wars",
+          "visual_motifs": [
+            "scratched beskar T-visor helmet reflecting twin desert suns",
+            "weathered layered pauldrons with brushed metal grain",
+            "tattered cape trailing behind a stoic three-quarter profile",
+            "minimalist mythosaur skull emblem in the background"
+          ],
+          "iconic_props": [
+            "mythosaur signet",
+            "beskar spear or darksaber hilt",
+            "amiban sniper rifle silhouette"
+          ],
+          "color_cues": [
+            "hammered gunmetal silver",
+            "rust ochre desert dust",
+            "muted olive-umber fabric shadows"
+          ],
+          "pinterest_queries": [
+            "mandalorian beskar helmet tattoo reference",
+            "din djarin portrait ink illustration",
+            "mythosaur skull distressed line art"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disney",
+      "name": "Disney",
+      "category": "animation",
+      "description": "Expressive animation silhouettes blending gothic storybook drama with kinetic charm.",
+      "characters": [
+        {
+          "id": "maleficent",
+          "name": "Maleficent",
+          "universe_id": "disney",
+          "visual_motifs": [
+            "swept black curved horns framing sharp porcelain cheekbones",
+            "thorned briar vines spiraling around the collarbone",
+            "emerald flame curls rising from the lower border",
+            "perched raven silhouette breaking the upper contour"
+          ],
+          "iconic_props": [
+            "orb-topped raven staff",
+            "wooden spinning wheel spindle",
+            "curled green dragon eye motif"
+          ],
+          "color_cues": [
+            "venomous chartreuse green flame",
+            "royal plum violet lining",
+            "velvet pitch black horns and robe"
+          ],
+          "pinterest_queries": [
+            "maleficent gothic portrait green fire art",
+            "maleficent thorns raven tattoo reference",
+            "maleficent dragon silhouette ink illustration"
+          ]
+        },
+        {
+          "id": "stitch",
+          "name": "Stitch",
+          "universe_id": "disney",
+          "visual_motifs": [
+            "oversized notched ears flaring asymmetrically",
+            "mischievous wide grin with clustered sharp teeth",
+            "dynamic crouching gremlin posture",
+            "tropical hibiscus and monstera framing leaves"
+          ],
+          "iconic_props": [
+            "hibiscus blossom tucked behind an ear",
+            "miniature ukulele or ray blaster",
+            "splashed ocean wave swirl"
+          ],
+          "color_cues": [
+            "vibrant cobalt-cerulean fur",
+            "soft periwinkle chest patch",
+            "coral-pink inner ear and hibiscus accents"
+          ],
+          "pinterest_queries": [
+            "stitch character dynamic illustration hibiscus",
+            "experiment 626 tattoo reference color",
+            "stitch mischief ink sketch art"
+          ]
+        },
+        {
+          "id": "jack_skellington",
+          "name": "Jack Skellington",
+          "universe_id": "disney",
+          "visual_motifs": [
+            "elongated chalk-white skull with dramatic hollow eye sockets",
+            "spiral hilltop silhouette bisecting an oversized harvest moon",
+            "thin pinstripe lapels cutting downward into negative space",
+            "tiny curled dead-leaf and bat motifs"
+          ],
+          "iconic_props": [
+            "bat-shaped bow tie",
+            "ghost dog silhouette",
+            "cracked pumpkin lantern"
+          ],
+          "color_cues": [
+            "stark ivory bone white",
+            "obsidian charcoal ink blacks",
+            "pale amber moonlit rim wash"
+          ],
+          "pinterest_queries": [
+            "jack skellington spiral hill moon ink art",
+            "jack skellington gothic portrait tattoo ref",
+            "pinstripe skeleton bat bow tie illustration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "capcom_fighting",
+      "name": "Capcom & Fighting Games",
+      "category": "video_games",
+      "description": "High-impact brush calligraphy, muscular kinetic stances, and arcade cabinet color punch.",
+      "characters": [
+        {
+          "id": "ryu",
+          "name": "Ryu",
+          "universe_id": "capcom_fighting",
+          "visual_motifs": [
+            "trailing crimson headband ribbons whipping across the frame",
+            "calligraphic sumi-e ink splashes framing clenched fists",
+            "focused brow and squared jaw under harsh top lighting",
+            "energy ripple arcs echoing classic arcade motion smears"
+          ],
+          "iconic_props": [
+            "taped red fingerless fighting gloves",
+            "glowing cupped Hadouken energy sphere",
+            "frayed white karate gi collar"
+          ],
+          "color_cues": [
+            "vermilion headband red",
+            "electric cyan-white energy core",
+            "warm cream gi folds with charcoal sumi shadows"
+          ],
+          "pinterest_queries": [
+            "ryu street fighter sumi e ink art",
+            "ryu hadouken portrait arcade illustration",
+            "ryu crimson headband tattoo reference"
+          ]
+        },
+        {
+          "id": "chun_li",
+          "name": "Chun-Li",
+          "universe_id": "capcom_fighting",
+          "visual_motifs": [
+            "twin ox-horn hair buns draped in white silk ribbons",
+            "sweeping crescent kick arc with trailing petal bursts",
+            "embroidered phoenix-inspired collar filigree",
+            "confident dynamic three-quarter arcade pose"
+          ],
+          "iconic_props": [
+            "spiked heavy leather wrist bracelets",
+            "gold brocade trim qipao sash",
+            "floating blue-white lightning spark arcs"
+          ],
+          "color_cues": [
+            "electric royal blue silk",
+            "burnished metallic gold trim",
+            "crisp porcelain white ribbon highlights"
+          ],
+          "pinterest_queries": [
+            "chun li street fighter dynamic ink illustration",
+            "chun li portrait anime tattoo reference",
+            "chun li ribbon kick arcade art"
+          ]
+        },
+        {
+          "id": "akuma",
+          "name": "Akuma",
+          "universe_id": "capcom_fighting",
+          "visual_motifs": [
+            "wild lion-like crimson mane sweeping upward like flame",
+            "deeply furrowed demonic brow and glowing pupil-less eyes",
+            "heavy jagged ink brush strokes mimicking raging demon speed",
+            "floating kanji seal framed inside negative space"
+          ],
+          "iconic_props": [
+            "oversized dark wooden prayer beads",
+            "faded tattered charcoal gi",
+            "heaven kanji emblem"
+          ],
+          "color_cues": [
+            "ember crimson hair and eye glow",
+            "charcoal soot blacks",
+            "smoldering violet-red spirit aura"
+          ],
+          "pinterest_queries": [
+            "akuma street fighter raging demon ink art",
+            "gouki portrait prayer beads illustration",
+            "akuma fierce face tattoo reference"
+          ]
+        },
+        {
+          "id": "dante",
+          "name": "Dante",
+          "universe_id": "capcom_fighting",
+          "visual_motifs": [
+            "tousled silver bangs shadowing a sharp smirk",
+            "flaring leather trench coat tails carved into bold silhouettes",
+            "gothic rose and cracked stained-glass halo fragments",
+            "diagonal weapon cross composition"
+          ],
+          "iconic_props": [
+            "skull-hilted greatsword Rebellion",
+            "twin ivory-and-ebony engraved pistols",
+            "red gemstone amulet"
+          ],
+          "color_cues": [
+            "blood-lacquer crimson coat",
+            "cool brushed silver hair and blade",
+            "deep gunmetal slate shadows"
+          ],
+          "pinterest_queries": [
+            "dante devil may cry coat sword ink art",
+            "dante rebellion portrait gothic illustration",
+            "dante dmc tattoo reference style"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anime_manga",
+      "name": "Anime & Manga",
+      "category": "anime",
+      "description": "Sharp speed-lines, screentone gradients, raw emotional expressions, and mythic aura framing.",
+      "characters": [
+        {
+          "id": "goku_ultra_instinct",
+          "name": "Goku Ultra Instinct",
+          "universe_id": "anime_manga",
+          "visual_motifs": [
+            "swept spiky silver hair catching upward luminous aura",
+            "serene stoic gaze contrasting raw battle-damaged musculature",
+            "vertical billowing flame ribbons curving cleanly around limb length",
+            "micro star-field flecks scattered inside outer energy waves"
+          ],
+          "iconic_props": [
+            "shredded indigo undershirt belt",
+            "swirling silver-blue heat aura",
+            "cracked stone debris floating upward"
+          ],
+          "color_cues": [
+            "iridescent silver-white hair",
+            "icy cerulean and royal violet aura",
+            "muted warm skin tones with deep cool shadow splits"
+          ],
+          "pinterest_queries": [
+            "goku ultra instinct manga panel ink",
+            "ultra instinct aura portrait color reference",
+            "dragon ball super goku vertical tattoo ref"
+          ]
+        },
+        {
+          "id": "guts",
+          "name": "Guts",
+          "universe_id": "anime_manga",
+          "visual_motifs": [
+            "jagged wolf-jaw Berserker helm splitting around a glaring eye",
+            "dense Kentaro-style crosshatching carving harsh steel planes",
+            "billowing tattered black cloak tearing into smoke wisps",
+            "scarred nose bridge and weathered jaw silhouette"
+          ],
+          "iconic_props": [
+            "monolithic iron slab sword Dragonslayer",
+            "Brand of Sacrifice rune",
+            "articulated iron prosthetic hand"
+          ],
+          "color_cues": [
+            "stark black ink and raw skin-tone negative space",
+            "dried crimson Brand accent",
+            "gunmetal cool-grey wash"
+          ],
+          "pinterest_queries": [
+            "guts berserk armor manga panel hatching",
+            "guts dragonslayer blackwork tattoo reference",
+            "berserk wolf helmet ink portrait art"
+          ]
+        },
+        {
+          "id": "princess_mononoke",
+          "name": "Princess Mononoke (San)",
+          "universe_id": "anime_manga",
+          "visual_motifs": [
+            "triangular crimson war paint beneath fierce eyes",
+            "layered wild wolf-pelt shoulder hood framing dark cropped hair",
+            "forest spirit antlers and floating white kodama tucked into foliage",
+            "diagonal curved woodblock-inspired canopy sweep"
+          ],
+          "iconic_props": [
+            "red wooden painted mask with round eyeholes",
+            "bone-tipped dagger and jade earring",
+            "white wolf guardian snarling beside her cheek"
+          ],
+          "color_cues": [
+            "deep forest moss green",
+            "clay vermilion mask and war paint",
+            "clean cream bone and fur highlights"
+          ],
+          "pinterest_queries": [
+            "princess mononoke san wolf mask illustration",
+            "mononoke kodama forest tattoo reference",
+            "san war paint portrait anime ink art"
+          ]
+        },
+        {
+          "id": "eva_unit_01",
+          "name": "Eva Unit-01",
+          "universe_id": "anime_manga",
+          "visual_motifs": [
+            "severe angular biomechanical jaw opening in a primal roar",
+            "razor-thin central horn bisecting layered armor plates",
+            "geometric AT-Field octagonal ripples slicing the foreground",
+            "lopsided elongated silhouette with industrial hazard stripes"
+          ],
+          "iconic_props": [
+            "progressive knife blade",
+            "umbilical power cable coil",
+            "glowing concentric AT-Field rings"
+          ],
+          "color_cues": [
+            "saturated royal violet armor",
+            "neon acid-green bioluminescent trim",
+            "tangerine amber hazard accents"
+          ],
+          "pinterest_queries": [
+            "eva unit 01 berserk roar manga panel",
+            "evangelion unit 01 neon tattoo reference",
+            "eva 01 profile cybernetic ink art"
+          ]
+        },
+        {
+          "id": "luffy_gear_5",
+          "name": "Luffy Gear 5",
+          "universe_id": "anime_manga",
+          "visual_motifs": [
+            "cloud-like billowing white steam scarf orbiting the shoulders",
+            "ecstatic laughing expression with spiral ring-eyes",
+            "elastic rubber-hose motion curves breaking traditional anatomy",
+            "jagged cartoon lightning bolt arching behind the figure"
+          ],
+          "iconic_props": [
+            "woven straw hat resting against the back or rim",
+            "crimson sash knotted around the waist",
+            "comic sound-wave drum puffs"
+          ],
+          "color_cues": [
+            "radiant pearl white hair and clouds",
+            "pastel lilac-pink eye glow and steam shadows",
+            "bright scarlet sash pop"
+          ],
+          "pinterest_queries": [
+            "luffy gear 5 sun god nika manga panel",
+            "gear 5 luffy clouds lightning color art",
+            "luffy gear 5 laughing tattoo reference"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video_games",
+      "name": "Video Games",
+      "category": "video_games",
+      "description": "Boss-arena silhouettes, cursed relics, and painterly dark-fantasy storytelling.",
+      "characters": [
+        {
+          "id": "link_majoras_mask",
+          "name": "Link / Majora's Mask",
+          "universe_id": "video_games",
+          "visual_motifs": [
+            "heart-shaped tribal mask lined with concentric hypnotic pupils",
+            "ten radial horn spikes bursting symmetrically from the mask edge",
+            "floating fairy sparks balancing dense dark canopy shadows",
+            "whispered crescent-moon woodcut aura"
+          ],
+          "iconic_props": [
+            "Majora's Mask centerpiece",
+            "Deku/Hylian cloak silhouette or Ocarina",
+            "glowing twin fairy wisps"
+          ],
+          "color_cues": [
+            "lacquer magenta and cobalt swirls",
+            "ochre gold spikes and iris rings",
+            "midnight forest teal ground"
+          ],
+          "pinterest_queries": [
+            "majoras mask tattoo flash illustration",
+            "link skull kid majoras mask ink art",
+            "majoras mask tribal ornament color ref"
+          ]
+        },
+        {
+          "id": "malenia",
+          "name": "Malenia",
+          "universe_id": "video_games",
+          "visual_motifs": [
+            "winged Valkyrie bronze helm covering blinded eyes",
+            "cascading scarlet butterflies curling through negative space",
+            "delicate brass filigree contrasting jagged rotting petals",
+            "tall serene tragic silhouette anchored by vertical blooms"
+          ],
+          "iconic_props": [
+            "slender curved katana Hand of Malenia",
+            "articulated golden prosthetic arm",
+            "unfurling scarlet aeonia flower"
+          ],
+          "color_cues": [
+            "burnished antique brass gold",
+            "rot scarlet and dusty rose petals",
+            "ivory ash cloak shadows"
+          ],
+          "pinterest_queries": [
+            "malenia blade of miquella ink illustration",
+            "malenia winged helm scarlet rot tattoo ref",
+            "elden ring malenia butterfly art"
+          ]
+        },
+        {
+          "id": "kratos",
+          "name": "Kratos",
+          "universe_id": "video_games",
+          "visual_motifs": [
+            "sweeping crimson war mark cutting vertically over one furrowed eye",
+            "ash-pale weathered skin carved with deep Nordic battle creases",
+            "layered fur pelt and braided beard grounding the lower silhouette",
+            "floating Nordic runic ember wisps"
+          ],
+          "iconic_props": [
+            "Leviathan frost axe etched with runes",
+            "chained Blades of Chaos embers",
+            "compact steel folding shield"
+          ],
+          "color_cues": [
+            "bone ash grey",
+            "dried crimson war stripe",
+            "glacial frost-cyan vs molten orange contrast"
+          ],
+          "pinterest_queries": [
+            "kratos god of war portrait ink hatching",
+            "kratos leviathan axe nordic tattoo ref",
+            "kratos blades of chaos fire frost art"
+          ]
+        },
+        {
+          "id": "cloud_strife",
+          "name": "Cloud Strife",
+          "universe_id": "video_games",
+          "visual_motifs": [
+            "sharp geometric blonde hair spikes silhouetted over misty light",
+            "intense mako-lit eyes framed by angled steel pauldron straps",
+            "monumental diagonal sword cutting across the full canvas",
+            "drifting feather and green lifestream particles"
+          ],
+          "iconic_props": [
+            "notched Buster Sword with twin materia slots",
+            "bolted left shoulder pauldron",
+            "glowing emerald and ruby materia spheres"
+          ],
+          "color_cues": [
+            "golden straw blonde spikes",
+            "mako emerald-cyan glow",
+            "slate industrial steel and matte navy"
+          ],
+          "pinterest_queries": [
+            "cloud strife buster sword ink illustration",
+            "final fantasy 7 cloud portrait tattoo ref",
+            "buster sword lifestream minimalist art"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sci_fi_fantasy",
+      "name": "Sci-Fi & Fantasy",
+      "category": "fantasy",
+      "description": "Monumental grimdark armor, spectral crowns, and heraldic cathedral linework.",
+      "characters": [
+        {
+          "id": "witch_king",
+          "name": "Witch-king of Angmar",
+          "universe_id": "sci_fi_fantasy",
+          "visual_motifs": [
+            "spiked iron crown floating above an empty black void face",
+            "vertical gothic lancet-arch armor fluting",
+            "tattered funerary shroud dissolving into rising ash and smoke",
+            "cold crescent sigil bisecting the upper helm spikes"
+          ],
+          "iconic_props": [
+            "heavy spiked flail mace",
+            "notched Morgul blade",
+            "cracked ring-wraith iron gauntlet"
+          ],
+          "color_cues": [
+            "pit-black void interior",
+            "oxidized iron grey steel",
+            "sickly spectral sea-green blade mist"
+          ],
+          "pinterest_queries": [
+            "witch king of angmar iron crown ink art",
+            "nazgul gothic blackwork tattoo reference",
+            "witch king flail portrait dark fantasy"
+          ]
+        },
+        {
+          "id": "space_marine",
+          "name": "Space Marine (Warhammer 40K)",
+          "universe_id": "sci_fi_fantasy",
+          "visual_motifs": [
+            "bulky snouted or angular Mark VII/X helmet grill with scarred paint",
+            "oversized vaulted pauldrons framing purity seals and wax ribbons",
+            "dense industrial rivet lines and chipped battle-damage edges",
+            "gothic cathedral halo framing the backpack vents"
+          ],
+          "iconic_props": [
+            "heavy bolter or revving chainsword",
+            "wax-stamped parchment purity seals",
+            "winged skull chest aquila"
+          ],
+          "color_cues": [
+            "cobalt blue or bone-ivory plate armor",
+            "aged brass aquila trim",
+            "burning crimson optical lens glow"
+          ],
+          "pinterest_queries": [
+            "warhammer 40k space marine helmet ink art",
+            "astartes grimdark portrait tattoo reference",
+            "space marine purity seal chainsword sketch"
+          ]
+        }
+      ]
+    }
+  ]
+}

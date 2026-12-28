@@ -1,0 +1,234 @@
+{
+  "artists": [
+    {
+      "id": "p_nut",
+      "name": "P-Nut",
+      "handle": "@ink_by_pnut",
+      "region": "USA",
+      "specialties": [
+        "shonen anime",
+        "vibrant color",
+        "dynamic action bursts"
+      ],
+      "style_dna": {
+        "substyle": "high-energy shonen anime vibrant color",
+        "linework": "crisp varied-weight black outer contours with razor-thin inner facial and hair-strand detail lines",
+        "shading": "punchy cel-shaded core shadows blended smoothly into bright neon rim gradients",
+        "color_palette": "high-saturation electric cyan, magenta, amber, and clean negative-space white highlights",
+        "composition": "diagonal kinetic framing with hair, smoke, or energy arcs breaking outside a cropped panel edge",
+        "negative_space": "generous clean skin breaks between foreground aura ribbons to prevent muddy blobs over time",
+        "contrast_notes": "deep solid black anchors inside collar creases and hair undercuts right next to bright pale highlights",
+        "skin_flow_notes": "sweeps energy ribbons longitudinally down limb musculature to elongate the silhouette"
+      },
+      "inspiration_notes": "Reference only the bold anime line hierarchy, cel-to-gradient transitions, and saturated aura control.",
+      "default_reference_urls": []
+    },
+    {
+      "id": "simon_bell",
+      "name": "Simon Bell",
+      "handle": "@simonbelltattoo",
+      "region": "UK",
+      "specialties": [
+        "anime sleeves",
+        "immersive color gradients",
+        "multi-panel storytelling"
+      ],
+      "style_dna": {
+        "substyle": "immersive anime sleeve color gradients",
+        "linework": "refined consistent micro-black outlines that hold crisp silhouettes even beside saturated color transitions",
+        "shading": "layered whip-smooth color-to-color fades simulating glowing studio atmosphere without muddy blacks",
+        "color_palette": "harmonious complementary duels such as teal-versus-vermilion or violet-versus-gold with luminous pastel cores",
+        "composition": "stacked vertical narrative flow linking bust portraits, geometric dividers, and drifting atmospheric particles",
+        "negative_space": "deliberate un-inked skin channels separating adjacent background glows and foreground silhouettes",
+        "contrast_notes": "value separation driven by warm-cool temperature shifts backed by tight black occlusion shadows",
+        "skin_flow_notes": "wraps sweeping background clouds and beams naturally around the cylindrical taper of arms and calves"
+      },
+      "inspiration_notes": "Reference only the cohesive sleeve color grading, glowing gradient transitions, and crisp value layering.",
+      "default_reference_urls": []
+    },
+    {
+      "id": "danny_elliott",
+      "name": "Danny Elliott",
+      "handle": "@dannyelliottart",
+      "region": "USA",
+      "specialties": [
+        "illustrative comic realism",
+        "painterly surrealism",
+        "moody character portraits"
+      ],
+      "style_dna": {
+        "substyle": "illustrative comic realism and painterly surrealism",
+        "linework": "selective expressive ink contours that dissolve into soft painterly edges inside secondary background elements",
+        "shading": "sculptural three-dimensional form modeling paired with gritty dry-brush texture and subtle grain",
+        "color_palette": "rich cinematic jewel tones anchored by warm burnt umber shadows and controlled cool bounce highlights",
+        "composition": "surreal floating montage anchored by a dominant dramatic portrait and broken organic framing fragments",
+        "negative_space": "soft fading outer vignettes and intentional open skin breathing pockets behind sharp focal planes",
+        "contrast_notes": "strong Rembrandt-style key light cutting crisp edges against deep velvety dark recesses",
+        "skin_flow_notes": "anchors the focal face over flat muscle planes while letting fabric and smoke follow natural joint curves"
+      },
+      "inspiration_notes": "Reference only the painterly edge control, cinematic key lighting, and illustrative comic-realism balance.",
+      "default_reference_urls": []
+    },
+    {
+      "id": "michela_bottin",
+      "name": "Michela Bottin",
+      "handle": "@michelabottin.ackerman",
+      "region": "USA",
+      "specialties": [
+        "manga panel fine-line",
+        "dark pop culture",
+        "delicate horror anime"
+      ],
+      "style_dna": {
+        "substyle": "crisp manga-panel fine-line and dark pop culture",
+        "linework": "surgical single-needle and tight 3RL precision inkwork with clean tapered feather strokes",
+        "shading": "delicate whip-shaded stipple gradients and fine parallel manga hatching instead of heavy solid fills",
+        "color_palette": "mostly crisp black ink with optional surgical pops of crimson, rose, or icy lavender accents",
+        "composition": "rectangular torn manga frames intersecting clean open silhouettes with ornamental floating accents",
+        "negative_space": "wide airy un-inked skin zones preserving crisp micro-line clarity over years of settling",
+        "contrast_notes": "high readability between tight jet-black hair or pupil anchors and airy grey-wash midtones",
+        "skin_flow_notes": "places crisp vertical panels centered cleanly along flat forearm, calf, or shoulder planes"
+      },
+      "inspiration_notes": "Reference only the razor-sharp fine-line ink control, restrained hatching density, and selective accent discipline.",
+      "default_reference_urls": []
+    },
+    {
+      "id": "matt_stinger",
+      "name": "Matt Stinger",
+      "handle": "@mattstinger",
+      "region": "Poland",
+      "specialties": [
+        "gritty comic ink",
+        "graphic novel contrast",
+        "dark superhero illustration"
+      ],
+      "style_dna": {
+        "substyle": "gritty graphic-novel comic ink and bold contrast",
+        "linework": "bold confident brush-pen contours broken by dry-brush distress and angular chisel strokes",
+        "shading": "stark spot-black chiaroscuro masses paired with aggressive angular crosshatching and halftone speckles",
+        "color_palette": "restricted gritty duotone or muted vintage comic washes punched by one defiant saturated focal hue",
+        "composition": "tight dramatic low-angle bust breaking past jagged ink splatters and shattered geometric shards",
+        "negative_space": "hard raw skin cutouts slicing straight through dense black shapes for instant two-meter legibility",
+        "contrast_notes": "unapologetic high-contrast graphic-novel lighting favoring 40 percent solid black against bare skin",
+        "skin_flow_notes": "aligns diagonal slash marks and cape tapers with natural limb flex lines for kinetic tension"
+      },
+      "inspiration_notes": "Reference only the spot-black economy, bold brush-pen energy, and raw comic halftone grit.",
+      "default_reference_urls": []
+    },
+    {
+      "id": "troy_slack",
+      "name": "Troy Slack",
+      "handle": "@troyslack",
+      "region": "Australia",
+      "specialties": [
+        "retro cartoons",
+        "video game animation cells",
+        "bold sticker-like color"
+      ],
+      "style_dna": {
+        "substyle": "punchy animation-cell retro cartoon and video game color",
+        "linework": "uniformly confident bold black cartoon outlines with crisp rounded caps and clean corner joins",
+        "shading": "flat crisp animation-cel shadow blocks paired with bright white hard-edge specular shine bars",
+        "color_palette": "vibrant nostalgic arcade primaries packed solidly to the edges for decades-long visual punch",
+        "composition": "centered emblem-like sticker silhouette framed by crisp mini stars, sparkles, or curved motion trails",
+        "negative_space": "clean outer breathing margin with zero muddy background wash around the bold silhouette",
+        "contrast_notes": "unmistakable value steps between bright saturated base fills, flat mid-shadows, and black outer lines",
+        "skin_flow_notes": "compact balanced proportions that read crisply on curving forearms, thighs, and calves without warping"
+      },
+      "inspiration_notes": "Reference only the animation-cel shadow discipline, bold clean outlines, and punchy saturated color packing.",
+      "default_reference_urls": []
+    },
+    {
+      "id": "thomas_carli_jarlier",
+      "name": "Thomas Carli Jarlier",
+      "handle": "@thomascarlijarlier",
+      "region": "France",
+      "specialties": [
+        "black and grey realism",
+        "surrealist sci-fi",
+        "textural hyper-realism"
+      ],
+      "style_dna": {
+        "substyle": "black-and-grey surrealist sci-fi hyper-realism",
+        "linework": "virtually invisible structural outlines built instead through razor-sharp tonal value edges",
+        "shading": "velvet smooth black-and-grey washes layered over crisp micro-textures like pitted steel and cracked stone",
+        "color_palette": "monochrome cool-to-neutral black ink diluted into luminous silver greys and bare skin highlights",
+        "composition": "monumental sculptural portrait emerging seamlessly from crumbling architectural geometry and smoke",
+        "negative_space": "carefully preserved bare skin planes representing bright directional rim light and open sky",
+        "contrast_notes": "deep matte carbon blacks seated behind sculpted cheekbones and armor crevices to prevent washout",
+        "skin_flow_notes": "uses sweeping vertical fabric folds and mist wisps to contour smoothly over large muscle curvature"
+      },
+      "inspiration_notes": "Reference only the tonal realism, metallic surface rendering, and seamless sculptural black-and-grey transitions.",
+      "default_reference_urls": []
+    },
+    {
+      "id": "krystal",
+      "name": "Krystal",
+      "handle": "@krystalstattm",
+      "region": "USA",
+      "specialties": [
+        "expressive anime portraits",
+        "saturated long-lasting color",
+        "clean framing"
+      ],
+      "style_dna": {
+        "substyle": "expressive saturated anime portraits with crisp longevity lines",
+        "linework": "reliable medium-fine black perimeter lines paired with expressive tapered eyelash and hair tips",
+        "shading": "soft peach-to-cool blush transitions fused with crisp dark shadow wedges inside eyes and collars",
+        "color_palette": "luminous jewel-bright hair and eye hues balanced against clean calm desaturated framing elements",
+        "composition": "intimate close-up emotive bust framed neatly by floating petals, ribbons, or minimal geometric arcs",
+        "negative_space": "balanced un-inked border margins ensuring delicate facial features remain legible as ink ages",
+        "contrast_notes": "high focal contrast concentrated in glossy multi-layered eyes and crisp hair highlight bands",
+        "skin_flow_notes": "keeps portrait eyes and jaw symmetrically aligned across flat central skin zones"
+      },
+      "inspiration_notes": "Reference only the glossy eye rendering, balanced facial spacing, and durable saturated color packing.",
+      "default_reference_urls": []
+    },
+    {
+      "id": "niquo_ink",
+      "name": "Niquo Ink",
+      "handle": "@niquoink",
+      "region": "USA",
+      "specialties": [
+        "high-contrast anime",
+        "skin-tone-adaptive color",
+        "bold crisp silhouettes"
+      ],
+      "style_dna": {
+        "substyle": "high-contrast linework and skin-tone-adaptive color pop",
+        "linework": "decisive thicker structural contours protecting intricate interior shapes from blurring over time",
+        "shading": "rich deep ink gradients transitioning cleanly into saturated jewel tones chosen for strong healed visibility",
+        "color_palette": "high-chroma emerald, ruby, sapphire, and amber pigments calibrated against deep neutral black foundations",
+        "composition": "commanding forward-facing action bust framed by sharp jagged energy flares and graphic panel splits",
+        "negative_space": "strategic bare-skin light corridors keeping every weapon, finger, and facial feature unmistakably distinct",
+        "contrast_notes": "heavily prioritized value separation so designs stay sharp and vibrant across varied skin undertones",
+        "skin_flow_notes": "builds bold sweeping silhouettes that hold clear legibility even when wrapped across muscular limbs"
+      },
+      "inspiration_notes": "Reference only the longevity-first line thickness, high-value separation, and skin-tone-adaptive pigment choice.",
+      "default_reference_urls": []
+    },
+    {
+      "id": "neo_tokyo_micro_anime",
+      "name": "Neo-Tokyo Micro-Anime",
+      "handle": "studio_archetype",
+      "region": "Japan/Korea",
+      "specialties": [
+        "minimalist fine-line",
+        "single-needle anime",
+        "compact delicate placements"
+      ],
+      "style_dna": {
+        "substyle": "minimalist fine-line single-needle anime",
+        "linework": "ultra-clean uniform micro-lines with zero sketchy overlaps and surgical minimal stroke economy",
+        "shading": "whisper-light pepper stippling and tiny flat black accents reserved strictly for pupils and deep creases",
+        "color_palette": "monochrome crisp charcoal ink with at most one whisper-soft translucent pastel accent spot",
+        "composition": "compact floating emblem or single iconic cropped frame leaving abundant untouched surrounding space",
+        "negative_space": "over half of the composition stays open bare skin so tiny details breathe without ink spread",
+        "contrast_notes": "controlled precision contrast relying on clean silhouette spacing rather than heavy black coverage",
+        "skin_flow_notes": "sized and balanced cleanly for slender flat zones such as inner forearms, shoulder blades, and ankles"
+      },
+      "inspiration_notes": "Reference only the surgical stroke economy, open negative space ratio, and restrained single-needle shading.",
+      "default_reference_urls": []
+    }
+  ]
+}
